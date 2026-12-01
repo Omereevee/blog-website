@@ -11,11 +11,8 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from forms import CreatePostForm as BlogForm
 from forms import LoginForm, RegisterForm, CommentForm
 from sqlalchemy import Integer, String, ForeignKey
-import requests
 from flask import Flask, render_template,request
 import smtplib
-from wtforms import StringField, SubmitField
-from wtforms.validators import DataRequired
 from flask_bootstrap import Bootstrap5
 from flask_ckeditor import CKEditor, CKEditorField
 from sqlalchemy import Text
