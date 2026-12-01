@@ -20,17 +20,20 @@ from flask_bootstrap import Bootstrap5
 from flask_ckeditor import CKEditor, CKEditorField
 from sqlalchemy import Text
 from functools import wraps
+import os
+from dotenv import load_dotenv
 from flask import abort
 
-mail="testuserbob28@gmail.com"
-password = 'senx stbb ryos vjnd'
-gravitar_api_key = "11562:gk-xsZAS-0Lj4t9G84RsmtyIZYdsOsRYJtImJctVCJpsSMduwApDHkdLO_an2h8J"
+mail = os.environ.get('mail')
+password = os.environ.get('password')
+
+load_dotenv()
 
 app = Flask(__name__)
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///blog.db"
+app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get('SQLALCHEMY_DATABASE_URI')
 
 
-app.config['SECRET_KEY'] = '._.'
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY')
 login_manager = LoginManager()
 login_manager.init_app(app)
 bootstrap = Bootstrap5(app)
@@ -264,5 +267,5 @@ def logout():
     return redirect(url_for('home'))
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
 
