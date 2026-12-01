@@ -21,13 +21,13 @@ from flask_ckeditor import CKEditor, CKEditorField
 from sqlalchemy import Text
 from functools import wraps
 import os
-from dotenv import load_dotenv
 from flask import abort
 
 mail = os.environ.get('mail')
 password = os.environ.get('password')
-
-load_dotenv()
+#
+# from dotenv import load_dotenv
+# load_dotenv()
 
 app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get('SQLALCHEMY_DATABASE_URI')
